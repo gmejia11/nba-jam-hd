@@ -1,0 +1,48 @@
+# Builds
+build/
+build-*/
+*.elf
+*.velf
+*.self
+eboot.bin
+*.vpk
+compile_commands.json
+.DS_Store
+._*
+
+# Game data (never commit any game file)
+*.ipa
+*.zip
+*.app/
+Payload/
+game_app
+game_app/
+ux0_data/
+ux0_data/*/
+rebase.bin
+*.c2e
+*.fev
+*.fsb
+*.mp4
+*.m4v
+*.pvf
+
+# Logs and crash dumps
+logs/
+*.log
+*.psp2dmp
+psp2core-*
+
+# Tool caches and temporary files
+__pycache__/
+*.pyc
+
+# LiveArea made from your own IPA (tools/make_livearea.py): game artwork, never commit
+extras/livearea_local/
+
+# Generated from the game's own machine code (tools/vfp_vector_patch.py): derived from EA's executable, never commit
+vfp_vector_blocks.h
+
+# Object files / static libraries built from vendor/ (vitaGL is built by CMake)
+*.o
+*.a
