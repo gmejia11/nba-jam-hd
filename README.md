@@ -76,7 +76,17 @@ In a match:
 
 Manual alley-oop: without the ball, run to the rim and press shoot.
 
-In menus: D-pad / left stick to move, ✕ accept, ○ back, L / R change team.
+In menus:
+
+| Input | Action |
+|---|---|
+| D-pad / left stick | Move |
+| ✕ | Accept |
+| ○ | Back |
+| START | Back / pause |
+
+On the team / player selection screen you can also use the **touch screen**, move between teams with **L / R** or
+the analog stick, and press **✕** to confirm.
 
 Everything can be remapped in `ux0:data/nbajamhd/config.txt` (`shoot=square`, `turbo=r`, combos with `+`...),
 along with `resolution` (1.0-2.0), `screen` (fill / original) and `core3` (auto / off).
