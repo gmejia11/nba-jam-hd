@@ -33,6 +33,7 @@ patches. To play you need your own legal copy of the game; no game files are or 
 - Matches at ~58-60 fps on the console; audio, menus and controls fully working.
 - Physical Vita controls (the game's own gamepad scheme, the same as the Android version).
 - 2014-15 rosters, 245 players.
+- Also runs on the [Vita3K](https://vita3k.org/) emulator (see below).
 
 ## Requirements
 
@@ -80,6 +81,12 @@ In menus: D-pad / left stick to move, ✕ accept, ○ back, L / R change team.
 Everything can be remapped in `ux0:data/nbajamhd/config.txt` (`shoot=square`, `turbo=r`, combos with `+`...),
 along with `resolution` (1.0-2.0), `screen` (fill / original) and `core3` (auto / off).
 
+## Vita3K
+
+The game also runs on Vita3K. Install the `.vpk`, copy the data folder to `<Vita3K>/ux0/data/nbajamhd/`, and set
+the game's custom config (right click → Configure) to the **OpenGL** backend renderer. The CapUnlocker 4th-core
+option is not available on the emulator (the port detects it and carries on normally).
+
 ## Building
 
 Requires [VitaSDK](https://vitasdk.org/) (with vitashark, mathneon, freetype, libpng, zlib, bzip2 and kubridge).
@@ -97,7 +104,6 @@ automatically.
 - The first load of the menus and of the first match is slow (shader compilation).
 - The pause menu runs at about 43 fps (matches run at 58-60).
 - Online / multiplayer features, the store and EA services do not work.
-- Vita3K reaches the menus, but matches have not been tested there: use real hardware.
 
 ## How it works
 
