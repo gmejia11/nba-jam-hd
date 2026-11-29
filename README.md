@@ -11,6 +11,14 @@ iOS que el juego usa (Objective-C, UIKit, Foundation, GLKit, OpenGL ES 2 sobre v
 Unofficial PS Vita port of the iOS version of NBA JAM. No game files are included: you need your own legally
 obtained, decrypted copy of the 1.1.71 IPA.
 
+## Capturas
+
+<img src="screenshot/2026-11-29-015036.jpg" width="480">
+<img src="screenshot/2026-11-29-015044.jpg" width="480">
+<img src="screenshot/2026-11-29-015205.jpg" width="480">
+<img src="screenshot/2026-11-29-015216.jpg" width="480">
+<img src="screenshot/2026-11-29-015449.jpg" width="480">
+
 ## Estado
 
 - Partidos a ~58-60 fps en consola, audio, menús y mando completos.
