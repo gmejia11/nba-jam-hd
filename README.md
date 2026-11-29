@@ -4,6 +4,10 @@ Port no oficial de **NBA JAM by EA SPORTS** (versión iOS 1.1.71, plantillas 201
 ARMv7 original de iOS corre de forma nativa en la consola mediante un loader de Mach-O que implementa las partes de
 iOS que el juego usa (Objective-C, UIKit, Foundation, GLKit, OpenGL ES 2 sobre vitaGL, audio, libc++...).
 
+**El loader de Mach-O está basado en [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate)
+de [MetalSyntax](https://github.com/MetalSyntax).** Si te gusta este port, apoya su trabajo:
+[Ko-fi](https://ko-fi.com/metalsyntax) · [PayPal](https://paypal.me/MetalSyntax).
+
 > **Este repositorio no contiene ningún archivo del juego.** Necesitas tu propia copia, obtenida legalmente y
 > desencriptada, de la IPA de NBA JAM 1.1.71 (slice armv7). NBA JAM, EA SPORTS y NBA son marcas de sus
 > respectivos dueños; este proyecto no está afiliado ni respaldado por Electronic Arts ni por la NBA.
@@ -109,9 +113,12 @@ del núcleo del juego (y en el 4º núcleo con CapUnlocker).
 
 ## Créditos
 
-- **[MetalSyntax](https://github.com/MetalSyntax)**: [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate),
-  la base del loader (Mach-O, emulación de libc Darwin, AudioSession, decodificador CgBI, herramientas).
-  Apoya al autor: [ko-fi.com/metalsyntax](https://ko-fi.com/metalsyntax).
+- **[MetalSyntax](https://github.com/MetalSyntax)**, autor del loader de Mach-O
+  [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate) ("iOS Mach-O Loader
+  Boilerplate for PS Vita"), la base de este port: carga de Mach-O, emulación de libc / pthreads de Darwin,
+  AudioSession, decodificador CgBI y herramientas. Su boilerplate se basa en la arquitectura de Inotia2-vita y es
+  el equivalente iOS de soloader-boilerplate. Apoya al autor: [Ko-fi](https://ko-fi.com/metalsyntax) ·
+  [PayPal](https://paypal.me/MetalSyntax).
 - **[Rinnegatamante](https://github.com/Rinnegatamante)**: [vitaGL](https://github.com/Rinnegatamante/vitaGL)
   (LGPL-3.0, `vendor/vitaGL/COPYING.LESSER`), [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK),
   [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) y
