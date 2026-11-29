@@ -1,30 +1,26 @@
-# NBA JAM (iOS 1.1.71) — PS Vita port
+# NBA JAM HD — PS Vita port
 
-Port no oficial de **NBA JAM by EA SPORTS** (versión iOS 1.1.71, plantillas 2014-15) a PS Vita. El ejecutable
-ARMv7 original de iOS corre de forma nativa en la consola mediante un loader de Mach-O que implementa las partes de
-iOS que el juego usa (Objective-C, UIKit, Foundation, GLKit, OpenGL ES 2 sobre vitaGL, audio, libc++...).
+Unofficial PS Vita port of **NBA JAM by EA SPORTS** (iOS version 1.1.71, 2014-15 rosters). The original ARMv7 iOS
+executable runs natively on the console through a Mach-O loader that implements the parts of iOS the game uses
+(Objective-C, UIKit, Foundation, GLKit, OpenGL ES 2 on top of vitaGL, audio, libc++...).
 
-**El loader de Mach-O está basado en [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate)
-de [MetalSyntax](https://github.com/MetalSyntax).** Si te gusta este port, apoya su trabajo:
+**The Mach-O loader is based on [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate)
+by [MetalSyntax](https://github.com/MetalSyntax).** If you enjoy this port, please support his work:
 [Ko-fi](https://ko-fi.com/metalsyntax) · [PayPal](https://paypal.me/MetalSyntax).
 
-> **Este repositorio no contiene ningún archivo del juego.** Necesitas tu propia copia, obtenida legalmente y
-> desencriptada, de la IPA de NBA JAM 1.1.71 (slice armv7). NBA JAM, EA SPORTS y NBA son marcas de sus
-> respectivos dueños; este proyecto no está afiliado ni respaldado por Electronic Arts ni por la NBA.
+> **This repository does not contain any game files.** You need your own legally obtained, decrypted copy of the
+> NBA JAM 1.1.71 IPA (armv7 slice). NBA JAM, EA SPORTS and NBA are trademarks of their respective owners; this
+> project is not affiliated with or endorsed by Electronic Arts or the NBA.
 
-Unofficial PS Vita port of the iOS version of NBA JAM. No game files are included: you need your own legally
-obtained, decrypted copy of the 1.1.71 IPA.
+<p align="center"><a href="#installation">Installation</a> · <a href="#controls">Controls</a> ·
+<a href="#known-issues">Known issues</a> · <a href="#credits">Credits</a></p>
 
-<p align="center"><a href="#instalación">Instalación</a> · <a href="#controles-en-partido">Controles</a> ·
-<a href="#problemas-conocidos">Problemas conocidos</a> · <a href="#créditos">Créditos</a></p>
+## Disclaimer
 
-## Aviso
+This project contains no original game code, executables or assets. It only includes the loader and its own
+patches. To play you need your own legal copy of the game; no game files are or will be distributed.
 
-Este proyecto no contiene código, ejecutables ni recursos originales del juego. Solo incluye el loader y los
-parches propios. Para jugar necesitas tu propia copia legal del juego; no se distribuye ni se distribuirá
-ningún archivo del juego.
-
-## Capturas
+## Screenshots
 
 <img src="screenshot/2026-11-29-015036.jpg" width="480">
 <img src="screenshot/2026-11-29-015044.jpg" width="480">
@@ -32,113 +28,117 @@ ningún archivo del juego.
 <img src="screenshot/2026-11-29-015216.jpg" width="480">
 <img src="screenshot/2026-11-29-015449.jpg" width="480">
 
-## Estado
+## Status
 
-- Partidos a ~58-60 fps en consola, audio, menús y mando completos.
-- Controles con los botones de la Vita (el esquema de mando del juego, el mismo de la versión Android).
-- Plantillas 2014-15, 245 jugadores.
+- Matches at ~58-60 fps on the console; audio, menus and controls fully working.
+- Physical Vita controls (the game's own gamepad scheme, the same as the Android version).
+- 2014-15 rosters, 245 players.
 
-## Requisitos
+## Requirements
 
-- PS Vita / PS TV con HENkaku o h-encore + Ensō (firmware 3.60 / 3.65 recomendado).
-- [kubridge](https://github.com/TheOfficialFloW/kubridge) (`ur0:tai/kubridge.skprx` bajo `*KERNEL`).
-- `libshacccg.suprx` extraído con [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D).
-- Opcional: [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) (`*KERNEL`): el port usa el 4º núcleo para
-  los hilos de fondo si está instalado.
-- Tu IPA desencriptada de NBA JAM 1.1.71. Solo esa versión funciona: el SHA-1 del ejecutable
-  `Payload/NBAJam.app/NBAJam` debe ser `d0820f5bad09a14b7453d6ef6bc7d2ceb662fa4e`.
+- PS Vita / PS TV with HENkaku or h-encore + Ensō (firmware 3.60 / 3.65 recommended).
+- [kubridge](https://github.com/TheOfficialFloW/kubridge) (`ur0:tai/kubridge.skprx` under `*KERNEL`).
+- `libshacccg.suprx`, extracted with [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D).
+- Optional: [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) (`*KERNEL`): when installed, the port runs its
+  background threads on the 4th CPU core as well.
+- Your decrypted NBA JAM 1.1.71 IPA. Only that version works: the SHA-1 of the executable
+  `Payload/NBAJam.app/NBAJam` must be `d0820f5bad09a14b7453d6ef6bc7d2ceb662fa4e`.
 
-## Instalación
+## Installation
 
-1. Prepara la carpeta de datos a partir de tu IPA (Python 3):
+1. Prepare the data folder from your IPA (Python 3):
    ```sh
    python3 -I tools/prepare_from_ipa.py "NBA_JAM_1.1.71.ipa"
    ```
-   Se crea `ux0_data/nbajamhd/` (incluye `res/audio.pak`, que evita pausas al cargar sonidos).
-2. Copia `ux0_data/nbajamhd/` a `ux0:data/nbajamhd/` en la Vita (VitaShell USB/FTP o
-   `python3 -I tools/deploy_data.py --ip <ip de la vita>`).
-3. Instala el `.vpk` (de [Releases](../../releases) o compílalo como se indica abajo).
-4. Primera carga lenta: los shaders se compilan la primera vez y quedan en caché.
+   This creates `ux0_data/nbajamhd/` (including `res/audio.pak`, which avoids hitches when sounds load).
+2. Copy `ux0_data/nbajamhd/` to `ux0:data/nbajamhd/` on the Vita (VitaShell USB/FTP, or
+   `python3 -I tools/deploy_data.py --ip <vita ip>`).
+3. Install the `.vpk` (from [Releases](../../releases), or build it as described below).
+4. The first load is slow: shaders are compiled the first time and cached afterwards.
 
-## Controles (en partido)
+## Controls
 
-| Botón | Acción |
+In a match:
+
+| Button | Action |
 |---|---|
-| Stick izquierdo / cruceta | Mover |
-| ✕ | Pase |
-| □ | Tiro (mantener para saltar, soltar para tirar / taponar) |
-| ○ | Robo / empujón (con balón: giro) |
-| △ | Especial |
+| Left stick / D-pad | Move |
+| ✕ | Pass |
+| □ | Shoot (hold to jump, release to shoot / block) |
+| ○ | Steal / shove (with the ball: spin move) |
+| △ | Special |
 | R | Turbo |
-| L | Codazo (segundo botón de turbo del juego) |
-| L + R | Alley-oop asistido (pase y luego tiro) |
-| Stick derecho | Tiro (arriba salta, al soltar tira) |
-| START | Pausa |
+| L | Elbow (the game's second turbo button) |
+| L + R | Assisted alley-oop (pass, then shoot) |
+| Right stick | Shoot (flick up to jump, release to shoot) |
+| START | Pause |
 
-Alley-oop manual: sin el balón, corre hacia el aro y pulsa tiro.
+Manual alley-oop: without the ball, run to the rim and press shoot.
 
-En los menús: cruceta / stick para moverse, ✕ aceptar, ○ atrás, L / R cambiar de equipo.
+In menus: D-pad / left stick to move, ✕ accept, ○ back, L / R change team.
 
-Todo se puede cambiar en `ux0:data/nbajamhd/config.txt` (`shoot=square`, `turbo=r`, combinaciones con `+`...),
-junto con `resolution` (1.0-2.0), `screen` (fill / original) y `core3` (auto / off).
+Everything can be remapped in `ux0:data/nbajamhd/config.txt` (`shoot=square`, `turbo=r`, combos with `+`...),
+along with `resolution` (1.0-2.0), `screen` (fill / original) and `core3` (auto / off).
 
-## Compilar
+## Building
 
-Requiere [VitaSDK](https://vitasdk.org/) (con vitashark, mathneon, freetype, libpng, zlib, bzip2 y kubridge).
+Requires [VitaSDK](https://vitasdk.org/) (with vitashark, mathneon, freetype, libpng, zlib, bzip2 and kubridge).
 
 ```sh
 cmake -S . -B build
 cmake --build build -j8          # -> build/nbajamhd.vpk
 ```
 
-vitaGL está incluido en `vendor/vitaGL` (con cambios locales, ver `vendor/vitaGL/VENDORED.md`) y se compila solo.
+vitaGL is included in `vendor/vitaGL` (with local changes, see `vendor/vitaGL/VENDORED.md`) and is built
+automatically.
 
-## Problemas conocidos
+## Known issues
 
-- La primera carga de los menús y del primer partido es lenta (compilación de shaders).
-- El menú de pausa va a unos 43 fps (en partido, 58-60).
-- Funciones online / multijugador, tienda y servicios de EA no funcionan.
-- En Vita3K llegan los menús, pero los partidos no están probados allí: usa la consola.
+- The first load of the menus and of the first match is slow (shader compilation).
+- The pause menu runs at about 43 fps (matches run at 58-60).
+- Online / multiplayer features, the store and EA services do not work.
+- Vita3K reaches the menus, but matches have not been tested there: use real hardware.
 
-## Cómo está hecho
+## How it works
 
-- `source/patch.c`: todo lo específico de NBA JAM (hooks por dirección, controles, caché de PNG...).
-- El resto de `source/` es el loader genérico de iOS → Vita; ver [TEMPLATE.md](TEMPLATE.md) (pasos, herramientas
-  y lecciones aprendidas) y [TEMPLATE_README.md](TEMPLATE_README.md) (módulos).
-- `tools/`: preparación de datos, empaquetado de directorios grandes, análisis de crash dumps, LiveArea.
+- `source/patch.c`: everything specific to NBA JAM (hooks by address, controls, PNG cache...).
+- The rest of `source/` is the generic iOS → Vita loader; see [TEMPLATE.md](TEMPLATE.md) (steps, tools and lessons
+  learned) and [TEMPLATE_README.md](TEMPLATE_README.md) (modules).
+- `tools/`: data preparation, packing of large directories, crash dump analysis, LiveArea.
 
-Mejoras de rendimiento destacadas: frame pacing preciso de GLKit, caché de bloques y de archivos pequeños,
-`audio.pak` con precarga en segundo plano de efectos y música, caché de PNG decodificados, hilos de fondo fuera
-del núcleo del juego (y en el 4º núcleo con CapUnlocker).
+Notable performance work: precise GLKit frame pacing, block and small-file caches, `audio.pak` with background
+prefetch of sound effects and music, a cache of decoded PNGs, and background threads kept off the game's core
+(and on the 4th core with CapUnlocker).
 
-## Créditos
+## Credits
 
-- **[MetalSyntax](https://github.com/MetalSyntax)**, autor del loader de Mach-O
-  [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate) ("iOS Mach-O Loader
-  Boilerplate for PS Vita"), la base de este port: carga de Mach-O, emulación de libc / pthreads de Darwin,
-  AudioSession, decodificador CgBI y herramientas. Su boilerplate se basa en la arquitectura de Inotia2-vita y es
-  el equivalente iOS de soloader-boilerplate. Apoya al autor: [Ko-fi](https://ko-fi.com/metalsyntax) ·
+- **[MetalSyntax](https://github.com/MetalSyntax)**, author of the Mach-O loader
+  [ios-loader-boilerplate](https://github.com/MetalSyntax/ios-loader-boilerplate) ("iOS Mach-O Loader Boilerplate
+  for PS Vita"), the foundation of this port: Mach-O loading, Darwin libc / pthreads emulation, AudioSession, the
+  CgBI decoder and tools. His boilerplate builds on the Inotia2-vita architecture and is the iOS counterpart of
+  soloader-boilerplate. Support the author: [Ko-fi](https://ko-fi.com/metalsyntax) ·
   [PayPal](https://paypal.me/MetalSyntax).
 - **[Rinnegatamante](https://github.com/Rinnegatamante)**: [vitaGL](https://github.com/Rinnegatamante/vitaGL)
   (LGPL-3.0, `vendor/vitaGL/COPYING.LESSER`), [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK),
-  [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) y
+  [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) and
   [soloader-boilerplate](https://github.com/Rinnegatamante/soloader-boilerplate).
-- **[TheFloW](https://github.com/TheOfficialFloW)**: [kubridge](https://github.com/TheOfficialFloW/kubridge) y HENkaku.
+- **[TheFloW](https://github.com/TheOfficialFloW)**: [kubridge](https://github.com/TheOfficialFloW/kubridge) and
+  HENkaku.
 - **[GrapheneCt](https://github.com/GrapheneCt)**: [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker)
-  (opcional, 4º núcleo).
-- **[VitaSDK](https://vitasdk.org/)** y sus librerías: FreeType, libpng, zlib, bzip2,
-  [math-neon](https://github.com/andrepuschmann/math-neon).
-- **SQLite** (dominio público, `vendor/sqlite`) y la librería matemática **Cephes** de Stephen L. Moshier
-  (seno / coseno rápidos).
-- **[elliencode](https://github.com/elliencode)**: [nba-jam-psv](https://github.com/elliencode/nba-jam-psv),
-  el port de la versión Android (4.00.80), usado como referencia: esquema de mando, comparación de funciones con
-  los símbolos de Android y soluciones del mismo motor. Y a quienes él acredita: TheFloW (loader de .so) y
+  (optional, 4th core).
+- **[elliencode](https://github.com/elliencode)**: [nba-jam-psv](https://github.com/elliencode/nba-jam-psv), the
+  port of the Android version (4.00.80), used as a reference: gamepad scheme, function matching against the
+  Android symbols, and fixes for the same engine. And those he credits: TheFloW (.so loader) and
   [gl33ntwine](https://github.com/v-atamanenko) (SoLoBoP).
-- **Electronic Arts / Bight Games**: NBA JAM. El juego y sus recursos son propiedad de sus dueños.
-- Port: **[gmejia11](https://github.com/gmejia11)**, con ayuda de Claude (Anthropic).
+- **[VitaSDK](https://vitasdk.org/)** and its libraries: FreeType, libpng, zlib, bzip2,
+  [math-neon](https://github.com/andrepuschmann/math-neon).
+- **SQLite** (public domain, `vendor/sqlite`) and the **Cephes** math library by Stephen L. Moshier (fast sine /
+  cosine).
+- **Electronic Arts / Bight Games**: NBA JAM. The game and its assets belong to their owners.
+- Port: **[gmejia11](https://github.com/gmejia11)**, with help from Claude (Anthropic).
 
-## Licencias
+## Licenses
 
-- vitaGL: LGPL-3.0 (código fuente incluido en `vendor/vitaGL`).
-- ios-loader-boilerplate no tiene archivo de licencia: su uso aquí depende del permiso de su autor (MetalSyntax).
-- No subas nunca archivos del juego (IPA, `ux0_data/`, recursos extraídos) a este repositorio.
+- vitaGL: LGPL-3.0 (source code included in `vendor/vitaGL`).
+- ios-loader-boilerplate has no license file: its use here depends on its author's (MetalSyntax) permission.
+- Never commit game files (IPA, `ux0_data/`, extracted assets) to this repository.
