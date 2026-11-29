@@ -11,6 +11,15 @@ iOS que el juego usa (Objective-C, UIKit, Foundation, GLKit, OpenGL ES 2 sobre v
 Unofficial PS Vita port of the iOS version of NBA JAM. No game files are included: you need your own legally
 obtained, decrypted copy of the 1.1.71 IPA.
 
+<p align="center"><a href="#instalación">Instalación</a> · <a href="#controles-en-partido">Controles</a> ·
+<a href="#problemas-conocidos">Problemas conocidos</a> · <a href="#créditos">Créditos</a></p>
+
+## Aviso
+
+Este proyecto no contiene código, ejecutables ni recursos originales del juego. Solo incluye el loader y los
+parches propios. Para jugar necesitas tu propia copia legal del juego; no se distribuye ni se distribuirá
+ningún archivo del juego.
+
 ## Capturas
 
 <img src="screenshot/2026-11-29-015036.jpg" width="480">
@@ -32,7 +41,8 @@ obtained, decrypted copy of the 1.1.71 IPA.
 - `libshacccg.suprx` extraído con [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D).
 - Opcional: [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) (`*KERNEL`): el port usa el 4º núcleo para
   los hilos de fondo si está instalado.
-- Tu IPA desencriptada de NBA JAM 1.1.71.
+- Tu IPA desencriptada de NBA JAM 1.1.71. Solo esa versión funciona: el SHA-1 del ejecutable
+  `Payload/NBAJam.app/NBAJam` debe ser `d0820f5bad09a14b7453d6ef6bc7d2ceb662fa4e`.
 
 ## Instalación
 
@@ -43,7 +53,8 @@ obtained, decrypted copy of the 1.1.71 IPA.
    Se crea `ux0_data/nbajamhd/` (incluye `res/audio.pak`, que evita pausas al cargar sonidos).
 2. Copia `ux0_data/nbajamhd/` a `ux0:data/nbajamhd/` en la Vita (VitaShell USB/FTP o
    `python3 -I tools/deploy_data.py --ip <ip de la vita>`).
-3. Instala el `.vpk` (compílalo como se indica abajo o usa una release).
+3. Instala el `.vpk` (de [Releases](../../releases) o compílalo como se indica abajo).
+4. Primera carga lenta: los shaders se compilan la primera vez y quedan en caché.
 
 ## Controles (en partido)
 
@@ -78,6 +89,13 @@ cmake --build build -j8          # -> build/nbajamhd.vpk
 
 vitaGL está incluido en `vendor/vitaGL` (con cambios locales, ver `vendor/vitaGL/VENDORED.md`) y se compila solo.
 
+## Problemas conocidos
+
+- La primera carga de los menús y del primer partido es lenta (compilación de shaders).
+- El menú de pausa va a unos 43 fps (en partido, 58-60).
+- Funciones online / multijugador, tienda y servicios de EA no funcionan.
+- En Vita3K llegan los menús, pero los partidos no están probados allí: usa la consola.
+
 ## Cómo está hecho
 
 - `source/patch.c`: todo lo específico de NBA JAM (hooks por dirección, controles, caché de PNG...).
@@ -105,6 +123,10 @@ del núcleo del juego (y en el 4º núcleo con CapUnlocker).
   [math-neon](https://github.com/andrepuschmann/math-neon).
 - **SQLite** (dominio público, `vendor/sqlite`) y la librería matemática **Cephes** de Stephen L. Moshier
   (seno / coseno rápidos).
+- **[elliencode](https://github.com/elliencode)**: [nba-jam-psv](https://github.com/elliencode/nba-jam-psv),
+  el port de la versión Android (4.00.80), usado como referencia: esquema de mando, comparación de funciones con
+  los símbolos de Android y soluciones del mismo motor. Y a quienes él acredita: TheFloW (loader de .so) y
+  [gl33ntwine](https://github.com/v-atamanenko) (SoLoBoP).
 - **Electronic Arts / Bight Games**: NBA JAM. El juego y sus recursos son propiedad de sus dueños.
 - Port: **[gmejia11](https://github.com/gmejia11)**, con ayuda de Claude (Anthropic).
 
